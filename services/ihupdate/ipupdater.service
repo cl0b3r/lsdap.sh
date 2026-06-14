@@ -4,7 +4,7 @@ After=network.target
 
 [Service]
 Type=simple
-ExecStart=/usr/local/share/lsdap/services/ihupdate/ipupdater.sh
+ExecStart=/usr/local/share/lsdap/services/ipupdater.sh
 Restart=always
 RestartSec=5
 User=root

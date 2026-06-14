@@ -16,6 +16,7 @@ fi
 chmod 755 ./getcr/getcr.sh
 systemctl daemon-reload
 
+chmod +x /usr/local/share/lsdap/services/getcr/getcr.sh 
 
 mv ./getcr/getcr.service /etc/systemd/system/getcr.service
 systemctl daemon-reload

@@ -8,7 +8,7 @@ logs="$lsdapdir/logs"
 
 logSSH="$logs/ssh_hosts.logs"
 logAnyDesk="$logs/ad_hosts.logs"
-logIH="$logs/ih_hosts.logs"
+logIH="$logs/ip_hosts.logs"
 logError="$logs/error.logs"
 
 # Asegurar que el directorio de logs exista si corre como root de cero

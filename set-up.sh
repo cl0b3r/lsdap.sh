@@ -162,7 +162,7 @@ ${endcolor}\n"
             chmod +x /usr/local/share/lsdap/services/ipupdater.sh
             cp ./services/ihupdate/ipupdater.service /etc/systemd/system
             systemctl daemon-reload
-            systemctl restart getcr.service
+            systemctl restart ipupdater.service
 
             systemctl daemon-reload
             reboot now
