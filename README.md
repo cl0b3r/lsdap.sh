@@ -7,7 +7,7 @@ You will also be able to connect to your client devices via AnyDesk and SSH, sav
 ![Showcase Image](assets/ldap_ls_example.png)
 
 ## Installation and Updates
-To run this script, simply clone the repository (make sure you have git installed), make the file executable, and run it. Follow the on-screen prompts to successfully install LDAP."
+To run this script, simply clone the repository (make sure you have git installed), make the file executable, and run it. Follow the on-screen prompts to successfully install lsdap."
 
 ```bash
 cd
@@ -34,19 +34,19 @@ Usage: lsdap [option] [arguments]
       -new [object] [name]  Create a new object in LDAP domain. 
       -mv  [object] [name]  Move an object to another location in LDAP domain.
       -rm  [object] [name]  Delete an object from LDAP domain. 
-      -ssh [user@host]      Configure SSH access for a user in LDAP domain.
-      -ad  [host]           Configure AnyDesk access for a user in LDAP domain.
+      -ssh [host]           Configure SSH access for a user in LDAP domain.
       -menu                 Use lsdap using an interactive menu.
-      -uninstall            Uninstall the LDAP domain and all its data.
+      -uninstall            Uninstall the lsdap features and all its data.
       -h                    Display this help message.
 
 Object can be 'ou', 'user' or 'group'.
-Name and host are always required.
+Host is always required.
 ```
 
 ## Usage via Menu
 Run ```lsdap -menu``` to use all the features with an interactive Menu.
 
+# [REALIZAR NUEVA IMAGEN WIP ]
 ![Menu Image](assets/menu.png)
 
 ## Global directory and configuration
@@ -57,21 +57,29 @@ In that folder you will find:
 - file.ldif (This is the file where goes LDAP objects schemas)
 - AnyDeskSSH  (Folder with scripts, and logs for SSH and AnyDesk connections) 
 
-## SSH and AnyDesk
-LSDAP also enables connections to your clients via SSH or AnyDesk. All SSH and AnyDesk configurations and scripts are stored in the "AnyDeskSSH" directory inside the main installation path. 
+## Users and Groups
+Every time you use lsdap to create a user or group, it is also created on your local machine; this is required for services like Samba for shared folders, if you use them.
+
+In data.conf, there are two sections called "lastuid" and "lastgid". These options have a value of 5000 by default. lsdap will start with that uid/gid every time you create a new user or group. You can change it if you need to.
+
+## SSH and Services
+LSDAP also enables connections to your clients via SSH. All SSH and configuration and scripts are stored in the "logs" directory inside the main installation path. 
 
 You can connect using either command-line arguments or the interactive menu. The following sections explain how these features work.
 
 ### Set up
-To set up SSH and AnyDesk, you should run `setup.sh` inside the "AnyDeskSSH" folder with `sudo`.
+To set up SSH, you should run `setup.sh` inside the "services" folder with `sudo`.
 ```bash
-cd /usr/local/share/lsdap/AnyDeskSSH
+cd /usr/local/share/lsdap/services
 sudo set-up.sh
 ```
-### Get User Credentials
-There is a script in "AnyDeskSSH" called "port.sh". This script listens on port 45678 using `ncat` with SSL enabled to encrypt data transmission. 
+After executing our script, you will have your getcr service enabled on your server.
 
-During the client installation, a new local user called "sshuser" is created with a random secure password, along with the AnyDesk ID and hostname. This information is then sent to the server using `ncat`.
+
+### Get User Credentials "getcr.service"
+There is a script in "services" called "getcr.sh". This script listens on port 45678 using `ncat` with SSL enabled to encrypt data transmission. 
+
+
 
 If the incoming message starts with:
 - ssh: It is saved to "ssh_hosts.logs"
@@ -79,11 +87,15 @@ If the incoming message starts with:
  
 Otherwise, the message will be redirected to "error.log".
 
-### IP - HOSTNAME Update
-To connect to a client via SSH i can use IP or hostname, but we have a problem here, if or network is using DHCP the IP will change after some time, and we need an updated log with IPs and Hostnames to connect them succesfully.
-For this reason i created an service in the client who store the IP wich the pc 
+### Update IP-Hostname "ipupdater.service"
+To connect to a client via SSH we can use IP or hostname, but we have a problem here, if our network is using DHCP the IP will change after some time, and we need an updated log with IPs and Hostnames to connect them succesfully.
+For this reason i created a service in the client who store the IP and hostname in the Server every time it changes. 
+
+Since you set up the client this service is up.
 
 ### SSH
- openssl rand -base64 48 | tr -dc 'a-zA-Z0-9!@#$%^&*()_+{}|:<>?=-' | head -c 16; echo
-### AnyDesk 
+During the client installation, a new local user called "sshuser" is created with a random secure password, along with the IP and hostname. This information is then sent to the server using `ncat`.
 
+
+## DISCLAIMER
+If you read my code, you will see unused parts of code that would be used for a remote AnyDesk connection. I tried to implement it, but we have a problem: screen forwarding is not possible on traditional servers without a desktop environment. I didn't find a solution for it, so I gave up and didn't implement the AnyDesk feature. Probably in the future, I will try again.

@@ -36,14 +36,13 @@ help() {
       -new [object] [name]  Create a new object in LDAP domain. 
       -mv  [object] [name]  Move an object to another location in LDAP domain.
       -rm  [object] [name]  Delete an object from LDAP domain. 
-      -ssh [user@host]      Configure SSH access for a user in LDAP domain.
-      -ad  [host]           Configure AnyDesk access for a user in LDAP domain.
+      -ssh [host]      Configure SSH access for a user in LDAP domain.
       -menu                 Use lsdap menu tools.
       -uninstall            Uninstall the LDAP domain and all its data.
       -h                    Display this help message.
 
 Object can be 'ou', 'user' or 'group'.
-Name, username and host are always required.
+Host and host are always required.
 Repository link if you need more information: https://github.com/cl0b3r/lsdap"
 }
 invalidoption() {

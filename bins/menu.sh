@@ -49,12 +49,14 @@ menu() {
 
         echo -n "[ - Choose the option you want to do (writte the letter) - ]
 
-    (u) --> Create a new User.
-    (o) --> Create a new Organizational Unit.
-    (g) --> Create a new Group.
-    (s) --> Search objects in LDAP domain.
-    (rm) --> Delete an object.
-    (mv) --> Move an object
+    (u)   -  Create a new User.
+    (o)   -  Create a new Organizational Unit.
+    (g)   -  Create a new Group.
+    (s)   -  Search objects in LDAP domain.
+    (rm)  -  Delete an object.
+    (mv)  -  Move an object
+    (ssh) -  Connect to an specific client via SSH.
+
 
     (e) --> Exit.
 
@@ -202,7 +204,11 @@ menu() {
                     
             done
 
-
+        elif [ "$option" = "ssh" ] || [ "$option" = "SSH" ]; then
+            lsdap -ssh ls
+            echo ""
+            read -p "Name of the client you want to connect to" clientname
+            lsdap -ssh $clientname
         fi
     done
 }

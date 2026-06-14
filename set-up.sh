@@ -172,7 +172,7 @@ ${endcolor}\n"
             read -p "[+] ¿Do you want to start a LDAP Domain instalation on this host?(Y/N) --> " installoption
             configmode=$(echo $installoption | tr '[:upper:]' '[:lower:]')
             if [ $configmode = "y" ]; then
-                apt-get install slapd ldap-utils ncat -y
+                apt-get install slapd ldap-utils ncat sshpass -y
                 dpkg-reconfigure slapd
             fi
             

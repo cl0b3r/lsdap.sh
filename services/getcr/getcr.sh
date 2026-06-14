@@ -31,7 +31,6 @@ ncat -lk --ssl 45678 2>> "$logError" | while IFS= read -r linea; do
 
         "ih:"*)
             hostname=$(echo "${linea#ih: }" | awk '{print $1}')
-            echo 
             if [[ $(cat "/usr/local/share/lsdap/logs/ip_hosts.logs" | grep "$hostname") ]]; then
                 sed -i "/$hostname/d" /usr/local/share/lsdap/logs/ip_hosts.logs
             fi
