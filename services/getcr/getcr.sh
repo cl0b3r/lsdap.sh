@@ -29,6 +29,11 @@ ncat -lk --ssl 45678 2>> "$logError" | while IFS= read -r linea; do
             ;;
 
         "ih:"*)
+            hostname=$(echo "${linea#ih: }" | awk '{print $1}')
+            if grep -q "$hostname" "$logIH"; then
+                sed -i "/$hostname/c\\${linea#ih: }" "$logIH"
+            fi
+            
             echo "${linea#ih: }" >> "$logIH"
             chmod 700 "$logIH"
             ;;

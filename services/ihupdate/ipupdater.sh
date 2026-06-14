@@ -24,8 +24,8 @@ while true; do
     # 3. Si la IP cambió respecto a la última comprobación, la enviamos
     if [ "$CURRENT_IP_CIDR" != "$LAST_IP" ]; then
         
-        # Formato requerido: (ih: hostname IP/CIDR)
-        MESSAGE="(ih: ${HOSTNAME} ${CURRENT_IP_CIDR})"
+        # Formato requerido: ih: hostname IP/CIDR
+        MESSAGE="ih: ${HOSTNAME} ${CURRENT_IP_CIDR}"
         
         # Enviar usando ncat con cifrado SSL
         echo "$MESSAGE" | ncat --ssl "$SERVER_IP" "$SERVER_PORT"
