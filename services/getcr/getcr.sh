@@ -20,22 +20,24 @@ ncat -lk --ssl 45678 2>> "$logError" | while IFS= read -r linea; do
         "ssh:"*)
             echo "${linea#ssh: }" >> "$logSSH"
             chmod 700 "$logIH"
-
+            echo "SSH Credentials added."
             ;;
 
         "ad:"*)
             echo "${linea#ad: }" >> "$logAnyDesk"
             chmod 700 "$logAnyDesk"
+            echo "AnyDesk Credentials added."
             ;;
 
         "ih:"*)
             hostname=$(echo "${linea#ih: }" | awk '{print $1}')
-            if grep -q "$hostname" "$logIH"; then
-                sed -i "/$hostname/c\\${linea#ih: }" "$logIH"
+            echo 
+            if [[ $(cat "/usr/local/share/lsdap/logs/ip_hosts.logs" | grep "$hostname") ]]; then
+                sed -i "/$hostname/d" /usr/local/share/lsdap/logs/ip_hosts.logs
             fi
-            
             echo "${linea#ih: }" >> "$logIH"
             chmod 700 "$logIH"
+            echo "IP-Host relation added."
             ;;
 
         *)
