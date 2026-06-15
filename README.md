@@ -2,12 +2,12 @@
 
 lsdap is a set of programs used to manage, install and configure an LDAP domain, it also can add clients to a Domain. 
 You can list, add, move and remove objects from the Domain.
-You will also be able to connect to your client devices via AnyDesk and SSH, saving their passwords. This feature must be enabled if you want to use it.
+You will also be able to connect to your client devices via AnyDesk and SSH, saving their passwords. That feature must be enabled if you want to use it.
 
 ![Showcase Image](assets/ldap_ls_example.png)
 
 ## Installation and Updates
-To run this script, simply clone the repository (make sure you have git installed), make the file executable, and run it. Follow the on-screen prompts to successfully install lsdap."
+To run that script, simply clone the repository (make sure you have git installed), make the file executable, and run it. Follow the on-screen prompts to successfully install lsdap."
 
 ```bash
 cd
@@ -49,16 +49,15 @@ Run ```lsdap -menu``` to use all the features with an interactive Menu.
 
 ## Global directory and configuration
 The main folder for lsdap is /usr/local/share/lsdap, you can change your configuration editing data.conf.
-In that folder you will find:
+In this folder you will find:
 - bins (Folder who contains all the binaries who use lsdap)
 - data.conf (main configuration file)
 - file.ldif (This is the file where goes LDAP objects schemas)
-- AnyDeskSSH  (Folder with scripts, and logs for SSH and AnyDesk connections) 
-
+- logs (This is were logs goes)
 ## Users and Groups
-Every time you use lsdap to create a user or group, it is also created on your local machine; this is required for services like Samba for shared folders, if you use them.
+Every time you use lsdap to create a user or group, it is also created on your local machine; this is required for services like Samba or shared folders, if you use them.
 
-In data.conf, there are two sections called "lastuid" and "lastgid". These options have a value of 5000 by default. lsdap will start with that uid/gid every time you create a new user or group. You can change it if you need to.
+In data.conf, there are two sections called "lastuid" and "lastgid". These options have a value of 5000 by default. lsdap will start with this uid/gid every time you create a new user or group. You can change it if you need to.
 
 ## SSH and Services
 LSDAP also enables connections to your clients via SSH. All SSH and configuration and scripts are stored in the "logs" directory inside the main installation path. 
