@@ -1,6 +1,7 @@
 [Unit]
 Description=Servicio para escuchar actualizar IP
 After=network.target
+StartLimitIntervalSec=0
 
 [Service]
 Type=simple

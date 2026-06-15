@@ -1,5 +1,5 @@
 #!/bin/bash
-log="usr/local/share/lsdap/logs/ssh_hosts.logs"
+log="/usr/local/share/lsdap/logs/ssh_hosts.logs"
 if [[ $(tail -n +2 $log | sort) == "" ]]; then
     echo "No SSH credentials found."
     exit

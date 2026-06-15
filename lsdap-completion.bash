@@ -5,7 +5,7 @@ _lsdap_completions() {
     prev="${COMP_WORDS[COMP_CWORD-1]}" # Palabra anterior
 
     # 1. Lista de opciones principales
-    opts="-ls -new -mv -rm -ssh -ad -menu -uninstall -h"
+    opts="-ls -new -mv -rm -ssh -menu -uninstall -h"
     
     # 2. Lista de objetos válidos
     objects="ou user group"

@@ -21,3 +21,5 @@ chmod +x /usr/local/share/lsdap/services/getcr/getcr.sh
 mv ./getcr/getcr.service /etc/systemd/system/getcr.service
 systemctl daemon-reload
 systemctl restart getcr.service
+
+echo "Setup completed. You can check the status of the getcr service using: systemctl status getcr.service"
