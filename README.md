@@ -2,7 +2,7 @@
 
 lsdap is a set of programs used to manage, install and configure an LDAP domain, it also can add clients to a Domain. 
 You can list, add, move and remove objects from the Domain.
-You will also be able to connect to your client devices via AnyDesk and SSH, saving their passwords. That feature must be enabled if you want to use it.
+You will also be able to connect to your client devices via SSH, saving their passwords. That feature must be enabled if you want to use it.
 
 ![Showcase Image](assets/ldap_ls_example.png)
 
