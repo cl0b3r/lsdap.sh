@@ -205,9 +205,11 @@ menu() {
             done
 
         elif [ "$option" = "ssh" ] || [ "$option" = "SSH" ]; then
+            echo ""
+            echo "Avaible Clients"
             lsdap -ssh ls
             echo ""
-            read -p "Name of the client you want to connect to" clientname
+            read -p "Name of the client you want to connect to --> " clientname
             lsdap -ssh $clientname
         fi
     done
