@@ -45,8 +45,6 @@ Host is always required.
 
 ## Usage via Menu
 Run ```lsdap -menu``` to use all the features with an interactive Menu.
-
-# [REALIZAR NUEVA IMAGEN WIP ]
 ![Menu Image](assets/menu.png)
 
 ## Global directory and configuration
